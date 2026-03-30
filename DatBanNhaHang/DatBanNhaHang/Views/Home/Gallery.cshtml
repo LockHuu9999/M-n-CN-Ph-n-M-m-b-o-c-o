@@ -1,0 +1,108 @@
+﻿@{
+    ViewData["Title"] = "Thư Viện Ảnh";
+}
+
+<div class="container mt-3">
+    <h2 class="text-center" style="color: #4A2C2A;">📸 Thư Viện Ảnh Cà Phê Hương Việt</h2>
+    <p class="text-center text-muted mb-3">🌿 Khám phá hành trình từ nông trại đến ly cà phê của bạn</p>
+
+    <div id="imageGallery" class="row g-3">
+        @for (int i = 1; i <= 4; i++) // Chỉ hiển thị 9 ảnh ban đầu
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="image-container">
+                    <img src="~/images/@($"Coffee_{i}.jpg")" class="img-fluid rounded shadow" alt="Cà phê Hương Việt @(i)">
+                    <div class="image-overlay">
+                        <p class="text-white mb-0 fw-bold">☕ Cà phê Hương Việt @(i)</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="text-center mt-4">
+        <button id="loadMore" class="btn btn-outline-brown">Xem thêm ảnh</button>
+    </div>
+</div>
+
+<style>
+    .image-container {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+        .image-container img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .image-container:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+            .image-container:hover img {
+                transform: scale(1.05);
+            }
+
+    .image-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        padding: 10px;
+        text-align: center;
+        font-size: 1rem;
+        font-weight: 500;
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+    }
+
+    .image-container:hover .image-overlay {
+        opacity: 1;
+    }
+
+    .btn-outline-brown {
+        color: #4A2C2A;
+        border-color: #4A2C2A;
+        font-weight: bold;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-outline-brown:hover {
+            background-color: #4A2C2A;
+            color: white;
+        }
+</style>
+
+@section Scripts {
+    <script>
+        var loadedImages = 9; // Bắt đầu với 9 ảnh
+
+        $("#loadMore").click(function () {
+            for (var i = 0; i < 4; i++) { // Load thêm 3 ảnh mỗi lần bấm
+                loadedImages++;
+                var newImage = `
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="image-container">
+                            <img src="/images/Monan_${loadedImages}.jpg" class="img-fluid rounded shadow" alt="Cà phê Hương Việt ${loadedImages}">
+                            <div class="image-overlay">
+                                <p class="text-white mb-0 fw-bold">☕ Cà phê Hương Việt ${loadedImages}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                $("#imageGallery").append(newImage);
+            }
+        });
+    </script>
+}

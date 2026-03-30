@@ -1,0 +1,44 @@
+﻿@*@using Microsoft.AspNetCore.Identity
+@using DatBanNhaHang.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var currentUser = await UserManager.GetUserAsync(User);
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                👤 @(currentUser?.FullName ?? "Tài khoản")
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">⚙ Quản lý tài khoản</a></li>
+                <li>
+                    <form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout" method="post">
+                        <button type="submit" class="dropdown-item">🚪 Đăng xuất</button>
+                    </form>
+                </li>
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-white" asp-area="Identity" asp-page="/Account/Login">🔑 Đăng nhập</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-white" asp-area="Identity" asp-page="/Account/Register">📝 Đăng ký</a>
+        </li>
+    }
+</ul>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("logoutForm")?.addEventListener("submit", function (e) {
+            e.preventDefault();
+            fetch(this.action, { method: "POST" }).then(() => {
+                window.location.reload();
+            });
+        });
+    });
+</script>*@
